@@ -3,6 +3,8 @@
 Many users hold ERC‑20 tokens but have zero ETH, meaning they can’t pay gas to transfer tokens.
 To solve that, we can use ERC20 Permit + a relayer.
 
+### we will be using remix IDE for easy `UI expericnce`
+
 step1
 ```
 pip install -r requirements.txt
@@ -16,7 +18,7 @@ step 3
 execute the python file
 python `signature_permit.py`
 
-you will get the output:
+We will get the output:-
 
 ```shell
 Current nonce: 5
@@ -28,16 +30,41 @@ Signature v: 27
 Signature r: 678cd73d71cc2512ec5bd42709aead02133ac0b0ce99538cb6d7c93dcd715b82
 Signature s: 13f7acb7fc85ee5fb517dc8031ca791068a2f5764f650833e92d7cf5b99a5280
 ```
+![user signature creation](https://github.com/vishwajeeta/signature_smart_contract_permit/blob/main/signature%20screenshot/Screenshot%20(41).png)
 
-**from smart-contract call()**
+## from smart-contract call()
 
 `permit(owner:"",spender:"",value:"",deadline:"",v:"",r:"",s:"")
 `
 
-Note: you got all these values when you executed the python file
+![user signature creation](https://github.com/vishwajeeta/signature_smart_contract_permit/blob/main/signature%20screenshot/Screenshot%20(42).png)
+
+![user signature creation](https://github.com/vishwajeeta/signature_smart_contract_permit/blob/main/signature%20screenshot/Screenshot%20(43).png)
+
+Note:- you got all these values when you executed the python file
+
 `signature_permit.py`
 
-Tips:-
+## once the transaction is sucessfull we can check the allowance
+- `owner address` and `spender address` then call the function
+
+![user signature creation](https://github.com/vishwajeeta/signature_smart_contract_permit/blob/main/signature%20screenshot/Screenshot%20(44).png)
+
+## check if tracsaction was sucess
+![user signature creation](https://github.com/vishwajeeta/signature_smart_contract_permit/blob/main/signature%20screenshot/Screenshot%20(45).png)
+
+## use `transferfrom()` to transfer the crypto token from owner account to other or your account
+- `owner address` and recipient or `to address` with the `amount/value`
+
+![transferFrom function call with the values](https://github.com/vishwajeeta/signature_smart_contract_permit/blob/main/signature%20screenshot/Screenshot%20(46).png)
+
+## once the transaction is sucess you can check the status of it.
+![token transfer status](https://github.com/vishwajeeta/signature_smart_contract_permit/blob/main/signature%20screenshot/Screenshot%20(47).png)
+
+## Tips:-
+normally you will get the raw hash so start with `0x`
+
+**example:-**
 ```
 r:0x....hash
 s:0x....hash
